@@ -82,6 +82,8 @@ condition = \
 def get_statement():
     return statement
 
+# if_statement and statement have circular dependency, that is why
+# we have to use RecursiveParser
 if_statement = \
     KeywordParser(IF) & \
     OperatorParser(LPAR) & \
