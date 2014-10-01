@@ -1,1 +1,1 @@
-2014 Ognyan Tonchev (otonchev@gmail.com)
+(c)2014 Ognyan Tonchev (otonchev@gmail.com)
