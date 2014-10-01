@@ -120,4 +120,4 @@ result = program(tokens, 0)
 result.pretty_print()
 ```
 
-For more examples and more advanced use cases, check the examples folder included in the project.
+For other examples and more advanced use cases, check the examples folder included in the project.
