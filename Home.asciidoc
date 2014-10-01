@@ -37,7 +37,8 @@ GT = Operator(r'>')
 LPAR = Operator(r'(')
 RPAR = Operator(r')')
 
-OPERATORS = PLUS & MINUS & ASSIGNMENT & EQ & LE & GT & SEMICOLON & LPAR & RPAR
+OPERATORS = PLUS & MINUS & ASSIGNMENT & EQ & LE & \
+    GT & SEMICOLON & LPAR & RPAR
 
 IGNORE_CHARS = Ignore(r'[ \t\v\f]+')
 
@@ -47,7 +48,8 @@ IDENTIFIER = Symbols(r'[A-Za-z_]+[A-Za-z0-9_]*')
 
 CONSTANT = Symbols(r'[0-9]*')
 
-TOKENS = KEYWORDS & OPERATORS & CONSTANT & IDENTIFIER & COMMENTS & IGNORE_CHARS
+TOKENS = KEYWORDS & OPERATORS & CONSTANT & IDENTIFIER & \
+    COMMENTS & IGNORE_CHARS
 
 # we want that certain tokens are ignored in the AST
 IgnoreTokensInAST(SEMICOLON & LPAR & RPAR)
