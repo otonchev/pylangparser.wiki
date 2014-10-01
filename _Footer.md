@@ -1,1 +1,1 @@
-2014 otonchev@gmail.com
+2014 Ognyan Tonchev (otonchev@gmail.com)
