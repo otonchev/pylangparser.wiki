@@ -13,11 +13,10 @@ Documentation is not complete yet. New APIs for building custom ASTs will be add
 
 Feel free to send suggestions, comments and patches
 
-Example usage:
+Example usage of the Parser:
 
-# Example usage of the Parser. The code defines simple calculator
-# language MATABC and demonstrates how programs written in that
-# language are parsed using pylangparser.
+The code defines simple calculator language MATABC and demonstrates how programs
+written in that language are parsed using pylangparser.
 
 from pylangparser import *
 
