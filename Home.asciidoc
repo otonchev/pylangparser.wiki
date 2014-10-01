@@ -1,4 +1,4 @@
-##### Welcome to the PyLangParser wiki!
+##### Welcome to the PyLangParser's wiki!
 
 **pylangparser** - Simple language parsing from Python.
 Project provides classes for parsing formal languages in an easy way.
