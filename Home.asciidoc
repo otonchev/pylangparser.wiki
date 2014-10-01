@@ -1,15 +1,17 @@
 ##### Welcome to the pylangparser wiki!
 
 **pylangparser** - provides classes for parsing formal languages in an easy way.
-No external libraries are used. There is a Lexer and a Parser. The lexer produces
-list of tokens that the Parser then uses to build the AST. The lexer can also be
-used as a stand alone component. The grammars are defined directly into the Python
-code. For details, check the examples.
+Without using any external libraries, only unittest,re and pprint.
+There is a Lexer and a Parser class. The lexer produces list of tokens that the
+Parser then uses to build the AST. The lexer can also be used as a stand alone
+component. The grammars are defined directly into the Python code.
 
-There is an example script for parsing C source code and building AST.
+In the examples folder you will find some simple example scripts demonstrating
+basic usage of the parser plus some more useful ones. For example, there is a
+script for parsing C source code and building and iterating the AST.
 
-Note: the Parser is functional but still under development.
-Documentation is not complete yet. New APIs for building custom ASTs will be added soon.
+Note: the Parser is functional but still under development. Documentation is not
+complete yet. New APIs for building custom ASTs will be added soon.
 
 Feel free to send suggestions, comments and patches.
 
@@ -122,4 +124,3 @@ result = program(tokens, 0)
 result.pretty_print()
 ```
 
-For other examples and more advanced use cases, check the examples folder included in the project.
