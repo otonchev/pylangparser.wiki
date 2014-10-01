@@ -79,11 +79,11 @@ condition = \
     comp_operator & \
     operand
 
+# if_statement and statement have circular dependency, that is why
+# we have to use RecursiveParser
 def get_statement():
     return statement
 
-# if_statement and statement have circular dependency, that is why
-# we have to use RecursiveParser
 if_statement = \
     KeywordParser(IF) & \
     OperatorParser(LPAR) & \
@@ -119,3 +119,5 @@ print(tokens)
 result = program(tokens, 0)
 result.pretty_print()
 ```
+
+For more examples and more advanced use cases, check the examples folder included in the project.
