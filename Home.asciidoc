@@ -152,7 +152,8 @@ def update_arthm_expression(result):
        token = (op, lo, ro)
     else:
        # p = 1 + (3 + 2)
-       # ('p', '=', '1', ('3', '+', '2'))
+       # ('p', '=', '1', '3', ('+', '2'))
+       # note the Optional parser below
        (lo1, op1, ro1, sub_token) = token
        (op2, ro2) = sub_token.get_token()
        sub_token.set_token((op2, ro1, ro2))
