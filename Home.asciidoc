@@ -125,3 +125,74 @@ result = program(tokens, 0)
 result.pretty_print()
 ```
 
+When the program is run, it will output the following tree:
+
+```
+[[['p'], ['='], ['12']],
+ [['if'],
+  ['p'],
+  ['=='],
+  ['12'],
+  [['if'], ['p'], ['=='], ['5'], [['p'], ['='], ['3'], [['+'], ['2']]]]]]
+```
+
+But maybe the tree can be reorganized a bit so that it is possible to interpret it.
+Let's modify our code a bit.
+
+First we modify the ***arthm_expression*** parser:
+
+```
+def update_arthm_expression(result):
+    token = result.get_token()
+
+    if len(token) == 3:
+       # p = 1
+       # ('p', '=', '1')
+       (lo, op, ro) = token
+       token = (op, lo, ro)
+    else:
+       # p = 1 + (3 + 2)
+       # ('p', '=', '1', ('3', '+', '2'))
+       (lo1, op1, ro1, sub_token) = token
+       (op2, ro2) = sub_token.get_token()
+       sub_token.set_token((op2, ro1, ro2))
+       token = (op1, ro1, sub_token)
+
+    result.set_token(token)
+    return result
+
+arthm_expression = \
+    CustomizeNode (SymbolsParser(IDENTIFIER) & \
+    OperatorParser(ASSIGNMENT) & \
+    operand & \
+    Optional(arthm_operator & operand) & \
+    OperatorParser(SEMICOLON), update_arthm_expression)
+```
+
+And then the ***if_statement*** parser:
+
+```
+def update_condition(result):
+    # p == 1
+    # ('p', '==', '1')
+    token = result.get_token()
+    (lo, op, ro) = token
+    result.set_token((op, lo, ro))
+    return result
+
+if_statement = \
+    KeywordParser(IF) & \
+    OperatorParser(LPAR) & \
+    CustomizeNode (condition, update_condition) & \
+    OperatorParser(RPAR) & \
+    RecursiveParser(get_statement)
+```
+
+The result tree will look a bit different now:
+
+```
+[[['='], ['p'], ['12']],
+ [['if'],
+  [['=='], ['p'], ['12']],
+  [['if'], [['=='], ['p'], ['5']], [['='], ['p'], [['+'], ['3'], ['2']]]]]]
+```
