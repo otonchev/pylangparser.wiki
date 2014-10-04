@@ -215,7 +215,20 @@ pylangparser.ParseException: row: 7, column: 7,
     message: Unknown symbol: (
 ```
 
-List of all supported parsers:
+List of supported Tokens:
+
+```
+Keyword
+Symbols
+Operator
+Ignore
+```
+
+When case-insensitive matching is desired when parsing Tokens, the ignorecase constructor property should be set when creating Token instances:
+
+IF = Keyword(r'if', ignorecase=True)
+
+List of supported Parsers:
 
 ```
 KeywordParser
