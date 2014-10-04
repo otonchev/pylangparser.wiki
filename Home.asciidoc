@@ -10,11 +10,12 @@ Parser then uses to build the AST. The lexer can also be used as a stand alone
 component. There is support for building customized AST's.
 The grammars are defined directly into the Python code.
 
-In the examples folder you will find some simple example scripts demonstrating
-basic usage of the parser plus some more useful and complex ones. For example,
+In the examples folder you will find both simple example scripts demonstrating
+basic usage of the parser and some more useful and complex ones. For example,
 there is a script for parsing C source code and building and iterating the AST.
+SQL parser will be added soon too.
 
-Note: Documentation is not complete yet. Existing APIs can still change.
+Note: Documentation is not fully complete yet. Existing APIs can still change.
 
 Feel free to send suggestions, comments and patches.
 
