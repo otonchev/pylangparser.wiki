@@ -200,7 +200,8 @@ The result tree will look a bit different now:
   [['if'], [['=='], ['p'], ['5']], [['='], ['p'], [['+'], ['3'], ['2']]]]]]
 ```
 
-Always use CheckErrors or AllTokensConsumed as a top level parser in order to get relevant information about parse errors:
+Always use CheckErrors or AllTokensConsumed as a top level parser in order
+to get relevant information about parse errors:
 
 ```
 Traceback (most recent call last):
