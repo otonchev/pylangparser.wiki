@@ -226,7 +226,9 @@ Ignore
 
 When case-insensitive matching is desired when parsing Tokens, the ignorecase constructor property should be set when creating Token instances:
 
+```
 IF = Keyword(r'if', ignorecase=True)
+```
 
 List of supported Parsers:
 
