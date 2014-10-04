@@ -210,7 +210,8 @@ Traceback (most recent call last):
     result = program(tokens, 0)
   File "../pylangparser.py", line 915, in __call__
     "Unknown symbol: %s" % tokens[i].get_token())
-pylangparser.ParseException: row: 7, column: 7, message: Unknown symbol: (
+pylangparser.ParseException: row: 7, column: 7,
+    message: Unknown symbol: (
 ```
 
 You can download and try the https://github.com/otonchev/pylangparser/tree/master/examples[examples]
