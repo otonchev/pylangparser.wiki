@@ -215,4 +215,21 @@ pylangparser.ParseException: row: 7, column: 7,
     message: Unknown symbol: (
 ```
 
+List of all supported parsers:
+
+```
+KeywordParser
+OperatorParser
+SymbolsParser
+Optional
+ZeroOrMore
+Repeat
+AllTokensConsumed
+RecursiveParser
+CustomizeResult
+CheckErrors
+```
+
+Parsers can be combined by suing the following operators: |, & and <<
+
 You can download and try the https://github.com/otonchev/pylangparser/tree/master/examples[examples]
