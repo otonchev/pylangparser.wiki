@@ -1,5 +1,7 @@
 ##### Welcome to PyLangParser's wiki!
 
+Parse C source code from Python https://github.com/otonchev/pylangparser/tree/master/examples[click]
+
 **pylangparser** - Simple language parsing from Python.
 Project provides classes for parsing formal languages in an easy way.
 Without using any external libraries, only unittest, re and pprint.
