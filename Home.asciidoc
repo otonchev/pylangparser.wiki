@@ -101,7 +101,8 @@ if_statement = \
 statement = \
     if_statement | arthm_expression
 
-# use AllTokensConsumed so that the parser parses the complete source
+# use AllTokensConsumed so that the parser parses the
+# complete source
 program = AllTokensConsumed(ZeroOrMore(statement))
 
 # our source code
