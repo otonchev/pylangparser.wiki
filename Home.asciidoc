@@ -249,4 +249,24 @@ CheckErrors
 
 Parsers can be combined by suing the following operators: |, & and <<
 
+##### Iterating the AST:
+
+The result of applying a parser combination to some input is a ParserResult.
+A ParserResult can be iterated using the get_sub_group(index) function. Indexes start from 1.
+To check if a given group/sub-group is a result of applying a particular parser use the is_instance(parser) function:
+
+```
+result = program(tokens, 0)
+sub_group = result.get_sub_group(1)
+if sub_group.is_instance(if_statement)
+    print("this is an if-statement")
+```
+
+Each group/sub-group can be pretty-printed with the pretty_print() function:
+
+```
+result.pretty_print()
+sub_group.pretty_print()
+```
+
 You can download and try the https://github.com/otonchev/pylangparser/tree/master/examples[examples]
