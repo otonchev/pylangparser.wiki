@@ -262,7 +262,7 @@ if sub_group.check_parser(if_statement)
     print("this is an if-statement")
 ```
 
-For more detailed example check the ***c_parser.py example***.
+For more detailed info check the source code and the ***c_parser.py*** example.
 
 Each group/sub-group can be pretty-printed with the pretty_print() function:
 
