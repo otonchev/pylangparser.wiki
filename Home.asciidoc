@@ -252,7 +252,7 @@ Parsers can be combined by suing the following operators: |, & and <<
 ##### Iterating the AST:
 
 The result of applying a parser combination to some input is a ParserResult.
-A ParserResult may contain simple token, another ParserResult or a tuple of PArserResult's.
+A ParserResult may contain simple token, another ParserResult or a tuple of ParserResult's.
 A ParserResult can be iterated using the get_sub_group(index) function, indexes or iterators. Indexes start from 1.
 
 ```
@@ -263,7 +263,7 @@ sub_group.pretty_print()
 
 Or
 
-sub_group = result.[1]
+sub_group = result[1]
 sub_group.pretty_print()
 
 Or
