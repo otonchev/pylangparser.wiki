@@ -253,14 +253,16 @@ Parsers can be combined by suing the following operators: |, & and <<
 
 The result of applying a parser combination to some input is a ParserResult.
 A ParserResult can be iterated using the get_sub_group(index) function. Indexes start from 1.
-To check if a given group/sub-group is a result of applying a particular parser use the is_instance(parser) function:
+To check if a given group/sub-group is a result of applying a particular parser use the check_parser(parser) and check_parser_instance(parser_class) functions:
 
 ```
 result = program(tokens, 0)
 sub_group = result.get_sub_group(1)
-if sub_group.is_instance(if_statement)
+if sub_group.check_parser(if_statement)
     print("this is an if-statement")
 ```
+
+For more detailed example check the c_parser.py example.
 
 Each group/sub-group can be pretty-printed with the pretty_print() function:
 
