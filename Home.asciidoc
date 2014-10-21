@@ -252,7 +252,26 @@ Parsers can be combined by suing the following operators: |, & and <<
 ##### Iterating the AST:
 
 The result of applying a parser combination to some input is a ParserResult.
-A ParserResult can be iterated using the get_sub_group(index) function. Indexes start from 1.
+A ParserResult may contain simple token, another ParserResult or a tuple of PArserResult's.
+A ParserResult can be iterated using the get_sub_group(index) function, indexes or iterators. Indexes start from 1.
+
+```
+result = parser(tokens, 0)
+
+sub_group = result.get_sub_group(1)
+sub_group.pretty_print()
+
+Or
+
+sub_group = result.[1]
+sub_group.pretty_print()
+
+Or
+
+for sub_group in result:
+    sub_group.pretty_print()
+```
+
 To check if a given group/sub-group is a result of applying a particular parser use the check_parser(parser) and check_parser_instance(parser_class) functions:
 
 ```
