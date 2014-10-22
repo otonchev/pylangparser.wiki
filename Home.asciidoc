@@ -248,6 +248,7 @@ ZeroOrMore
 Repeat
 AllTokensConsumed
 RecursiveParser
+IgnoreResult
 CustomizeResult
 CheckErrors
 ```
