@@ -259,7 +259,7 @@ Parsers can be combined by suing the following operators: |, & and <<
 
 The result of applying a parser combination to some input is a ParserResult.
 A ParserResult may contain simple token, another ParserResult or a tuple of ParserResult's.
-A ParserResult can be iterated using the get_sub_group(index) function, indexes or iterators. Indexes start from 1.
+A ParserResult can be iterated using the get_sub_group(index) function, indexes or iterators. Indexes start from 1. 0 means the whole tree.
 
 ```
 result = parser(tokens, 0)
