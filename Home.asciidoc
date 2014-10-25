@@ -141,10 +141,8 @@ When the program is run, it will output the following tree:
 ```
 [[['p'], ['='], ['12']],
  [['if'],
-  ['p'],
-  ['=='],
-  ['12'],
-  [['if'], ['p'], ['=='], ['5'], [['p'], ['='], ['3'], [['+'], ['2']]]]]]
+  [['p'], ['=='], ['12']],
+  [['if'], [['p'], ['=='], ['5']], [['p'], ['='], [['3'], ['+'], ['2']]]]]]
 ```
 
 But maybe the tree can be reorganized a bit so that it is easier to interpret it.
