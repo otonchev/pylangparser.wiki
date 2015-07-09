@@ -248,6 +248,53 @@ CheckErrors
 
 Parsers can be combined by suing the following operators: |, & and <<
 
+p1 & p2
+and
+p1 << p2
+
+mean almost the same thing but there is still a tiny difference. To illustrate it, lets take as an example variable declaration parsing in C:
+
+```
+int a, b, c, d;
+```
+
+The grammar may look like:
+
+```
+additional_declarator_with_modifier = \
+            OperatorParser(COMMA) & declarator_with_modifier
+
+variable_declaration = \
+        (type_specifier & declarator_with_modifier << \
+            ZeroOrMore(additional_declarator_with_modifier) & \
+            OperatorParser(SEMICOLON))
+```
+
+or:
+
+```
+additional_declarator_with_modifier = \
+            OperatorParser(COMMA) & declarator_with_modifier
+
+variable_declaration = \
+        (type_specifier & declarator_with_modifier & \
+            ZeroOrMore(additional_declarator_with_modifier) & \
+            OperatorParser(SEMICOLON))
+```
+
+And the AST in bothe cases:
+
+```
+['int'], [['a'], ['b'], ['c'], ['d']]
+```
+
+and
+
+```
+['int'], [['a'], [['b'], ['c'], ['d']]]
+```
+
+
 ##### Iterating the AST:
 
 The result of applying a parser combination to some input is a ParserResult.
