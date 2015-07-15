@@ -9,6 +9,8 @@ Parse GTK-Doc style comments from Python https://github.com/otonchev/pylangparse
 
 Parse food recipes from Python https://github.com/otonchev/pylangparser/tree/master/examples[click]
 
+Check this one too https://github.com/otonchev/pylangc[click] Simple Python-based Static Code Analyzer for C programs based on GLib/GStreamer.
+
 **pylangparser** - Simple language parsing from Python.
 Project provides classes for parsing formal languages in an easy way.
 Without using any external libraries, only unittest, re and pprint.
